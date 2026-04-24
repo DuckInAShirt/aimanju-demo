@@ -218,7 +218,7 @@ python scripts/run_all.py --topic "系统流·SSS级觉醒" --episode ep01
 
 ### 如何参与
 
-1. **读文档**：先通读本 README + `docs/doc.md`（完整设计）+ `docs/tasks.md`（任务清单）
+1. **读文档**：先通读本 README + `docs/doc.md`（完整设计）+ `docs/tasks.md`（任务清单）+ `docs/roadmap.md`（长期路线图/Skill 族架构）
 2. **选任务**：在 `docs/tasks.md` 里认领一个 Task，在上面的表格里写上你的名字
 3. **跑 demo**：建议先跑通一遍端到端 demo 再动手改
 4. **分支开发**：`feat/task-X-description` 分支，PR 前自测可跑通
