@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Environment
+.env
+.aimanju.env
+
+# Models & weights
+checkpoints/
+models/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.gguf
+
+# Generated output
+output/
+!output/.gitkeep
+
+# Assets (大文件不入库，共享靠网盘)
+assets/character_ref.png
+assets/voice_narrator.wav
+assets/voice_*.wav
+assets/bgm.mp3
+assets/sfx/*.wav
+assets/fonts/*.otf
+assets/fonts/*.ttf
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Logs
+*.log
+DEMO_RUN_LOG.md

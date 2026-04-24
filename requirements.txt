@@ -1,0 +1,27 @@
+# 核心依赖
+pyyaml>=6.0
+python-dotenv>=1.0.0
+requests>=2.31.0
+
+# LLM
+openai>=1.30.0
+
+# 视频合成
+moviepy==1.0.3
+imageio-ffmpeg>=0.4.9
+Pillow>=10.0.0
+
+# 音频处理
+soundfile>=0.12.1
+librosa>=0.10.0
+
+# TTS（IndexTTS-2 单独装，见 docs/setup.md）
+# indextts @ git+https://github.com/index-tts/index-tts
+
+# ASR（FunASR）
+funasr>=1.1.0
+modelscope>=1.18.0
+
+# 工具
+tqdm>=4.66.0
+rich>=13.7.0
