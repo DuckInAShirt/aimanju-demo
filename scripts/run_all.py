@@ -56,7 +56,9 @@ def main():
     # Stage 1: 小说 + 分镜
     if not args.skip_novel:
         cmd = [python, str(PROJECT_ROOT / "scripts" / "02_gen_novel.py"), "--episode", episode_id]
-        if args.from_file:
+        if args.mock:
+            cmd.append("--mock")
+        elif args.from_file:
             cmd += ["--from-file", args.from_file]
         else:
             cmd += ["--topic", args.topic]

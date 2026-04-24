@@ -1,0 +1,100 @@
+episode: ep01
+title: ep01
+resolution:
+- 720
+- 1280
+fps: 25
+base_style: anime screencap, cel shading, vibrant saturation, cinematic lighting,
+  dramatic composition, high quality
+negative: realistic, 3d, blurry, extra fingers, bad anatomy, watermark, text
+character_ref: assets/character_ref.png
+voice:
+  ref: assets/voice_narrator.wav
+  emotion: serious_dramatic
+bgm:
+  file: assets/bgm.mp3
+  volume: 0.18
+subtitle:
+  font: assets/fonts/SourceHanSansCN-Heavy.otf
+  size: 68
+  color: '#FFFFFF'
+  stroke: '#000000'
+  stroke_width: 5
+  position_y: 1050
+novel: 陈默站在觉醒仪式的队伍里，手心全是汗。前面的同学一个个走上祭台，觉醒出C级B级能力，欢呼着退下。轮到他了。祭台上的水晶球亮起微光，全场屏息。一道刺目的金光炸开，水晶球裂了。系统面板浮现在他眼前——SSS级·命运篡改者。所有人呆住了。校长亲自走下高台，声音发颤：三百年……三百年没出过SSS了！陈默低头看着面板上那个数字，嘴角微微上扬：这才刚开始。
+shots:
+- id: 1
+  text: 陈默站在觉醒仪式的队伍里，手心全是汗。
+  prompt: A nervous young man standing in a long queue inside a grand ceremonial hall,
+    other students ahead of him, dramatic lighting
+  shot_type: wide
+  camera: pan_right
+  duration: 6.0
+- id: 2
+  text: 前面的同学一个个走上祭台，觉醒出C级B级能力，
+  prompt: Students walking up to a glowing crystal orb on an altar, bright light emanating,
+    crowd watching
+  shot_type: medium
+  camera: static
+  duration: 7.2
+- id: 3
+  text: 欢呼着退下。轮到他了。
+  prompt: Close-up of the protagonist's determined face, crowd blurred in background
+  shot_type: close_up
+  camera: zoom_in
+  duration: 3.6
+- id: 4
+  text: 祭台上的水晶球亮起微光，全场屏息。
+  prompt: A crystal orb on a stone altar glowing with soft light, dark ceremonial
+    hall, everyone frozen in anticipation
+  shot_type: medium
+  camera: zoom_in
+  duration: 5.4
+- id: 5
+  text: 一道刺目的金光炸开，水晶球裂了。
+  prompt: Explosion of blinding golden light shattering a crystal orb, dramatic burst,
+    debris flying
+  shot_type: close_up
+  camera: zoom_in
+  duration: 5.1
+- id: 6
+  text: 系统面板浮现在他眼前——SSS级·命运篡改者。
+  prompt: A holographic system panel floating before the protagonist displaying SSS
+    rank, golden text, dark background
+  shot_type: close_up
+  camera: static
+  duration: 7.2
+- id: 7
+  text: 所有人呆住了。
+  prompt: Crowd of students and teachers with shocked expressions, mouths open, dramatic
+    lighting
+  shot_type: medium
+  camera: pan_left
+  duration: 3.0
+- id: 8
+  text: 校长亲自走下高台，声音发颤：
+  prompt: An elderly headmaster in robes descending from a high platform, trembling,
+    awe on his face
+  shot_type: medium
+  camera: zoom_in
+  duration: 4.5
+- id: 9
+  text: 三百年……三百年没出过SSS了！
+  prompt: Close-up of the headmaster's tearful face, trembling lips, emotional shock
+  shot_type: close_up
+  camera: zoom_in
+  duration: 5.1
+- id: 10
+  text: 陈默低头看着面板上那个数字，嘴角微微上扬：
+  prompt: The protagonist looking down at the glowing panel, a slight smirk forming,
+    confident expression
+  shot_type: close_up
+  camera: zoom_in
+  duration: 6.6
+- id: 11
+  text: 这才刚开始。
+  prompt: Silhouette of the protagonist against golden light, back turned, fists clenched,
+    epic pose
+  shot_type: medium
+  camera: zoom_out
+  duration: 3.0

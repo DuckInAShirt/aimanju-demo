@@ -30,6 +30,17 @@ from moviepy.editor import (
     TextClip,
     concatenate_audioclips,
 )
+
+# Patch moviepy resize for Pillow >= 10 compatibility (ANTIALIAS → LANCZOS)
+import moviepy.video.fx.resize as _resize_mod
+if not hasattr(__import__("PIL").Image, "ANTIALIAS"):
+    _orig_resizer = _resize_mod.resizer
+    def _patched_resizer(pic, newsize):
+        import PIL.Image as _PIL
+        _PIL.ANTIALIAS = _PIL.LANCZOS
+        return _orig_resizer(pic, newsize)
+    _resize_mod.resizer = _patched_resizer
+
 from PIL import Image, ImageDraw, ImageFont
 
 from common import episode_dir, get_logger, load_episode, PROJECT_ROOT

@@ -67,6 +67,32 @@ SPLIT_PROMPT = """你是抖音小说推文视频编剧。请把下面这段小�
 \"\"\""""
 
 
+# ---------- Mock 数据（Mac / 无 API 环境开发时使用） ----------
+
+MOCK_NOVEL = (
+    "陈默站在觉醒仪式的队伍里，手心全是汗。前面的同学一个个走上祭台，"
+    "觉醒出C级B级能力，欢呼着退下。轮到他了。祭台上的水晶球亮起微光，"
+    "全场屏息。一道刺目的金光炸开，水晶球裂了。系统面板浮现在他眼前——"
+    "SSS级·命运篡改者。所有人呆住了。校长亲自走下高台，声音发颤："
+    "三百年……三百年没出过SSS了！陈默低头看着面板上那个数字，"
+    "嘴角微微上扬：这才刚开始。"
+)
+
+MOCK_SHOTS = [
+    {"id": 1, "text": "陈默站在觉醒仪式的队伍里，手心全是汗。", "prompt": "A nervous young man standing in a long queue inside a grand ceremonial hall, other students ahead of him, dramatic lighting", "shot_type": "wide", "camera": "pan_right"},
+    {"id": 2, "text": "前面的同学一个个走上祭台，觉醒出C级B级能力，", "prompt": "Students walking up to a glowing crystal orb on an altar, bright light emanating, crowd watching", "shot_type": "medium", "camera": "static"},
+    {"id": 3, "text": "欢呼着退下。轮到他了。", "prompt": "Close-up of the protagonist's determined face, crowd blurred in background", "shot_type": "close_up", "camera": "zoom_in"},
+    {"id": 4, "text": "祭台上的水晶球亮起微光，全场屏息。", "prompt": "A crystal orb on a stone altar glowing with soft light, dark ceremonial hall, everyone frozen in anticipation", "shot_type": "medium", "camera": "zoom_in"},
+    {"id": 5, "text": "一道刺目的金光炸开，水晶球裂了。", "prompt": "Explosion of blinding golden light shattering a crystal orb, dramatic burst, debris flying", "shot_type": "close_up", "camera": "zoom_in"},
+    {"id": 6, "text": "系统面板浮现在他眼前——SSS级·命运篡改者。", "prompt": "A holographic system panel floating before the protagonist displaying SSS rank, golden text, dark background", "shot_type": "close_up", "camera": "static"},
+    {"id": 7, "text": "所有人呆住了。", "prompt": "Crowd of students and teachers with shocked expressions, mouths open, dramatic lighting", "shot_type": "medium", "camera": "pan_left"},
+    {"id": 8, "text": "校长亲自走下高台，声音发颤：", "prompt": "An elderly headmaster in robes descending from a high platform, trembling, awe on his face", "shot_type": "medium", "camera": "zoom_in"},
+    {"id": 9, "text": "三百年……三百年没出过SSS了！", "prompt": "Close-up of the headmaster's tearful face, trembling lips, emotional shock", "shot_type": "close_up", "camera": "zoom_in"},
+    {"id": 10, "text": "陈默低头看着面板上那个数字，嘴角微微上扬：", "prompt": "The protagonist looking down at the glowing panel, a slight smirk forming, confident expression", "shot_type": "close_up", "camera": "zoom_in"},
+    {"id": 11, "text": "这才刚开始。", "prompt": "Silhouette of the protagonist against golden light, back turned, fists clenched, epic pose", "shot_type": "medium", "camera": "zoom_out"},
+]
+
+
 # ---------- LLM 调用 ----------
 
 def _client(provider: str = "deepseek") -> tuple[OpenAI, str]:
@@ -208,15 +234,19 @@ def main():
     ap.add_argument("--n-max", type=int, default=22)
     ap.add_argument("--provider", default="deepseek", choices=["deepseek", "kimi"])
     ap.add_argument("--retries", type=int, default=2, help="拆镜校验失败重试次数")
+    ap.add_argument("--mock", action="store_true", help="使用预设小说和分镜（无 LLM API 环境）")
     args = ap.parse_args()
 
     # 1. 小说来源
-    if args.from_file:
+    if args.mock:
+        novel = MOCK_NOVEL
+        log.info(f"mock mode: using preset novel ({len(novel)} chars)")
+    elif args.from_file:
         novel = Path(args.from_file).read_text(encoding="utf-8").strip()
         log.info(f"loaded novel from {args.from_file}: {len(novel)} chars")
     else:
         if not args.topic:
-            ap.error("must provide --topic or --from-file")
+            ap.error("must provide --topic, --from-file, or --mock")
         novel = generate_novel(args.topic, args.length, args.provider)
 
     # 保存 novel.txt 备查
@@ -225,19 +255,22 @@ def main():
     (out_dir / "novel.txt").write_text(novel, encoding="utf-8")
 
     # 2. 拆分镜（带重试）
-    shots: list[dict] = []
-    for attempt in range(args.retries + 1):
-        shots = split_shots(novel, args.n_min, args.n_max, args.provider)
-        warns = validate_shots(shots, novel, args.n_min)
-        if not warns:
-            break
-        log.warning(f"attempt {attempt + 1}: {len(warns)} warnings:")
-        for w in warns[:5]:
-            log.warning(f"  - {w}")
-        if attempt < args.retries:
-            log.info("retrying split_shots...")
+    if args.mock:
+        shots = MOCK_SHOTS
+        log.info(f"mock mode: using preset {len(shots)} shots")
     else:
-        log.warning(f"proceeding despite {len(warns)} validation warnings")
+        for attempt in range(args.retries + 1):
+            shots = split_shots(novel, args.n_min, args.n_max, args.provider)
+            warns = validate_shots(shots, novel, args.n_min)
+            if not warns:
+                break
+            log.warning(f"attempt {attempt + 1}: {len(warns)} warnings:")
+            for w in warns[:5]:
+                log.warning(f"  - {w}")
+            if attempt < args.retries:
+                log.info("retrying split_shots...")
+        else:
+            log.warning(f"proceeding despite {len(warns)} validation warnings")
 
     # 3. 写 yaml
     title = args.title or (args.topic or args.episode)
