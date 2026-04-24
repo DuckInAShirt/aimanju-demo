@@ -36,26 +36,26 @@
     - 5.2: 导出 API 格式 JSON 到 `workflows/keyframe_anime.json`
     - 5.3: 人工测 1 张确认出图效果 OK
 
-- [ ] Task 6: 批量关键帧脚本 `scripts/03_gen_keyframes.py`
+- [x] Task 6: 批量关键帧脚本 `scripts/03_gen_keyframes.py`
     - 6.1: 加载 `ep01.yaml` 与 `keyframe_anime.json` 模板
     - 6.2: 遍历每镜注入 prompt = base_style + shot.prompt + shot_type/camera 提示词 + negative + seed
     - 6.3: comfy_client 提交并等待，下载到 `output/ep01/keyframes/shot_{id:02}.png`
     - 6.4: 失败自动重试 1 次，全部完成后打印索引表
 
-- [ ] Task 7: TTS 脚本 `scripts/04_tts.py`
+- [x] Task 7: TTS 脚本 `scripts/04_tts.py`
     - 7.1: 合并所有 shots.text → full_text（中间加自然停顿标点）
     - 7.2: 调 IndexTTS-2 infer，voice_ref=voice_narrator.wav, emotion=serious_dramatic，输出 `output/ep01/voice/full.wav`
     - 7.3: ffmpeg loudnorm 归一化到 -16 LUFS
     - 7.4: 显存释放（del model + torch.cuda.empty_cache）
 
-- [ ] Task 8: 字幕时间戳脚本 `scripts/05_align_subtitle.py`
+- [x] Task 8: 字幕时间戳脚本 `scripts/05_align_subtitle.py`
     - 8.1: FunASR paraformer-zh+VAD+punc 对 full.wav ASR，拿字级 timestamp
     - 8.2: 按 shots[i].text 累计字符位置匹配 start/end 时间
     - 8.3: 写 `output/ep01/voice/shots.json`（每镜 start_ms/end_ms）
     - 8.4: 写 `output/ep01/ep01.srt`（每镜 1 条整句字幕，v1 不做逐字高亮）
     - 8.5: 容错：识别与原文 diff >5% 时 fallback 按字数均分
 
-- [ ] Task 9: 合成脚本 `scripts/06_compose.py`
+- [x] Task 9: 合成脚本 `scripts/06_compose.py`
     - 9.1: 加载 shots.json，ken_burns 函数按 camera 类型产出 20 个 ImageClip
     - 9.2: concatenate_videoclips 拼接，相邻镜 crossfadein(0.3) 默认转场
     - 9.3: 叠 full.wav 旁白（set_audio）
@@ -63,7 +63,7 @@
     - 9.5: 烧录字幕：按 shots.json 每镜 1 个 TextClip（douyin_big：Source Han Sans Heavy 68px 白字黑边 5px，底部 1050）
     - 9.6: write_videofile → `output/ep01/ep01_final.mp4`（libx264/aac/5M/25fps）
 
-- [ ] Task 10: 一键编排脚本 `scripts/run_all.py`
+- [x] Task 10: 一键编排脚本 `scripts/run_all.py`
     - 10.1: argparse `--topic "系统流觉醒" --episode ep01`
     - 10.2: 顺序调 02 → 03 → 04 → 05 → 06，各阶段计时
     - 10.3: 失败时友好提示哪步失败、如何重跑
