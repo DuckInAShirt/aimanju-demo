@@ -1,0 +1,28 @@
+# Mac 开发用精简依赖（mock 模式，无需 GPU）
+# 完整依赖见 requirements.txt，需在 Linux + CUDA 环境安装
+
+# 核心
+pyyaml>=6.0
+python-dotenv>=1.0.0
+rich>=13.7.0
+
+# LLM
+openai>=1.30.0
+
+# 视频合成
+moviepy==1.0.3
+imageio-ffmpeg>=0.4.9
+Pillow>=10.0.0
+
+# 音频处理（mock TTS 用）
+soundfile>=0.12.1
+numpy>=1.24.0
+
+# 工具
+tqdm>=4.66.0
+
+# ---------- 以下为 GPU 依赖，Mac 开发跳过 ----------
+# requests>=2.31.0          # comfy_client 用 urllib，非必须
+# librosa>=0.10.0           # 依赖 numba/llvmlite，Mac 编译失败
+# funasr>=1.1.0             # 需 CUDA，mock 模式跳过
+# modelscope>=1.18.0        # 需 CUDA，mock 模式跳过
