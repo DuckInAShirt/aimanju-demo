@@ -12,7 +12,7 @@
     - 1.6: pip 安装 IndexTTS-2 + 权重、FunASR + paraformer-zh、moviepy==1.0.3、imageio-ffmpeg、pyyaml
     - 1.7: 配置 DeepSeek/Kimi API key 到 `~/.aimanju.env`（OpenAI 兼容端点）
 
-- [ ] Task 2: 项目骨架搭建
+- [x] Task 2: 项目骨架搭建
     - 2.1: 创建 `~/aimanju-demo/` 目录结构（scripts/workflows/assets/episodes/output/tools）
     - 2.2: 写 `README.md` 说明安装和运行方式
     - 2.3: 写 `scripts/common.py`（配置加载、路径工具、日志）
@@ -25,7 +25,7 @@
     - 3.3: 下载 BGM `assets/bgm.mp3`：pixabay.com 搜 "epic cinematic" CC0 素材
     - 3.4: 下载中文字体 `assets/fonts/SourceHanSansCN-Heavy.otf`
 
-- [ ] Task 4: 小说生成与分镜拆解脚本 `scripts/02_gen_novel.py`
+- [x] Task 4: 小说生成与分镜拆解脚本 `scripts/02_gen_novel.py`
     - 4.1: `generate_novel(topic, length=500) -> str`：调 DeepSeek API 生成小说片段
     - 4.2: `split_shots(novel) -> list[Shot]`：DeepSeek Structured Output 按 doc §9.1 prompt 拆 18-22 分镜
     - 4.3: 校验：每段 text 15-25 字、镜数 ≥15、拼回原文一致
